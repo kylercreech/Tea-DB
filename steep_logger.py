@@ -2,14 +2,16 @@ import re
 from db import add_steep
 
 # Main function runs logging function and exits with user input
-def main():
+def steep_logger_main():
     print('Welcome to TeaDB Steep Logger!')
-    run_prog = input('Would you like to log a steep? (Y/N): ')
-    while run_prog.upper() == "Y":
-        log_steep()
-        run_prog = input("Log another steep? (Y/N): ")
-    print("Goodbye!")
-    return
+    try:
+        run_prog = input('Would you like to log a steep? (Y/N): ')
+        while run_prog.upper() == "Y":
+            log_steep()
+            run_prog = input("Log another steep? (Y/N): ")
+    except ValueError:
+        print("Invalid input. Please type 'y' or 'n'")
+        input("Press any key to try again...")
 
 # Takes inputs for values of `Steep Log` Table, runs function to add to DB
 def log_steep():
@@ -44,5 +46,5 @@ def valid_amt():
             print("Amount invalid. Please try again")
     return test_amt
 
-if __name__ == "__main__":
-    main()
+if __name__ == "__steep_logger_main__":
+    steep_logger_main()

@@ -1,23 +1,25 @@
 from db import add_tea, get_options, add_vendor, add_origin, add_type
 from steep_logger import valid_date
 
-def main():
+def new_data_main():
     print("Welcome to TeaDB Data Addition")
     print("\n-- Data Types --\n1. New Tea\n2. New Vendor\n3. New Origin\n4. New Tea Type\n5. Exit")
     run_type = 0
-    while run_type != 5:
-        run_type = int(input("What data would you like to add?: "))
-        match run_type:
-            case 1:
-                log_tea()
-            case 2:
-                log_vendor()
-            case 3:
-                log_origin()
-            case 4:
-                log_type()
-    print("Goodbye!")
-    return
+    try:
+        while run_type != 5:
+            run_type = int(input("What data would you like to add?: "))
+            match run_type:
+                case 1:
+                    log_tea()
+                case 2:
+                    log_vendor()
+                case 3:
+                    log_origin()
+                case 4:
+                    log_type()
+    except ValueError:
+        print("Invalid Input. Please enter a number on the list.")
+        input("Press any key to try again...")
 
 def log_tea():
     type_id = get_id()
@@ -79,5 +81,5 @@ def valid_id(valid_ids):
             print("Invalid input. Please choose a valid number")
     return test_id
 
-if __name__ == '__main__':
-    main()
+if __name__ == '__new_data_main__':
+    new_data_main()
